@@ -1,0 +1,38 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+    <meta charset="utf-8" />
+</head>
+<body>
+    <div>
+        <p><span style='color:#1F497D'>Dear {Requester},</span></p>
+        <span style='color:#1F497D'>Thank you for using Stationery Requisition Management Portal.</span><br />
+        <span style='color:#1F497D'>Your Stationery material is issued/ delivered as per requirement and Request is Closed.</span>
+        <br />
+        <br />
+        <table width="60%" border="1" cellspacing="0" cellpadding="0">
+            <tbody>
+                <tr bgcolor="#00a096">
+                    <td colspan="5" align="center"><strong>Stationery Details.</strong></td>
+                </tr>
+                <tr bgcolor="#00a096">
+                    <td>Sr No.</td>
+                    <td>Item Name</td>
+                    <td>Requested Quantity</td>
+                    <td>Issued Quantity</td>
+                    <td>Remarks</td>
+                </tr>
+                {ItemLists}
+            </tbody>
+        </table>
+        <br />
+        <br />
+        <b><span style='color:#1F497D'>Thanks &amp; Regards,</span></b><br />
+        <b><span style='color:#1F497D'>Stationery Team</span></b>
+        <br />
+        <br />
+        <b>Note:</b><span>This is system generated mail, please do not respond to this mail.</span>
+    </div>
+</body>
+</html>

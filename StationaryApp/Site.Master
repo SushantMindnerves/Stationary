@@ -1,0 +1,162 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="StationaryApp.SiteMaster" %>
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head runat="server">
+    <meta http-equiv="x-ua-compatible" content="IE=11" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>STATIONERY REQUISITION MANAGEMENT - <%: Page.Title %></title>
+    <link href="Content/toastr.css" rel="stylesheet" />
+    
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/bundles/modernizr") %>
+    </asp:PlaceHolder>
+
+    <webopt:BundleReference runat="server" Path="~/Content/css" />
+    <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+</head>
+<body>
+    <form runat="server">
+        <asp:ScriptManager runat="server">
+            <Scripts>
+                <%--To learn more about bundling scripts in ScriptManager see http://go.microsoft.com/fwlink/?LinkID=301884 --%>
+                <%--Framework Scripts--%>
+                <asp:ScriptReference Name="MsAjaxBundle" />
+                <asp:ScriptReference Name="jquery" />
+                <asp:ScriptReference Name="bootstrap" />
+                <asp:ScriptReference Name="respond" />
+                <asp:ScriptReference Name="WebForms.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebForms.js" />
+                <asp:ScriptReference Name="WebUIValidation.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebUIValidation.js" />
+                <asp:ScriptReference Name="MenuStandards.js" Assembly="System.Web" Path="~/Scripts/WebForms/MenuStandards.js" />
+                <asp:ScriptReference Name="GridView.js" Assembly="System.Web" Path="~/Scripts/WebForms/GridView.js" />
+                <asp:ScriptReference Name="DetailsView.js" Assembly="System.Web" Path="~/Scripts/WebForms/DetailsView.js" />
+                <asp:ScriptReference Name="TreeView.js" Assembly="System.Web" Path="~/Scripts/WebForms/TreeView.js" />
+                <asp:ScriptReference Name="WebParts.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebParts.js" />
+                <asp:ScriptReference Name="Focus.js" Assembly="System.Web" Path="~/Scripts/WebForms/Focus.js" />
+                <asp:ScriptReference Name="WebFormsBundle" />
+                <%--Site Scripts--%>
+            </Scripts>
+        </asp:ScriptManager>
+
+
+
+        <nav class="navbar navbar-fixed-top headertop">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-3 col-lg-3">
+                        <a href="RequestStationary.aspx" title="Stationary">
+                            <img alt="List View" src="Images/Suzlon_logo.png" height="96" /></a>
+                    </div>
+                    <div class="col-md-9 col-lg-9 headerText">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <h3>STATIONERY REQUISITION MANAGEMENT</h3>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div style="float:right;" <%--class="col-md-offset-7 col-md-5 col-lg-offset-8 col-lg-4"--%>>
+                                <ul class="nav navbar-nav">
+                                    <li id="divForAdmin" class="dropdown" runat="server" visible="false">
+                                        <a class="dropdown-toggle UserMenu" data-toggle="dropdown" href="#"><span class="glyphicon glyphicon-align-justify"></span>
+                                        <%--<span class="caret"></span>--%>
+                                        </a>
+                                        <ul class="dropdown-menu">
+                                            <li>
+                                                <a href="RequestStationary.aspx">Create Requisition</a>
+                                            </li>
+                                            <li>
+                                                <a href="ItemMaster.aspx">Item Master</a>
+                                            </li>
+                                            <li>
+                                                <a href="ViewRequisition.aspx">View Requisition</a>
+                                            </li>
+                                            <li>
+                                                <a href="MyTask.aspx">My Task</a>
+                                            </li>
+                                            <li>
+                                                <a href="ItemReturnableUser.aspx">Returnable Items</a>
+                                            </li>
+                                            <li>
+                                                <a href="IssueReport.aspx">Issue Report</a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li id="divForUser" class="dropdown" runat="server" visible="false">
+                                        <a class="dropdown-toggle UserMenu" data-toggle="dropdown" href="#"><span class="glyphicon glyphicon-align-justify"></span> 
+                                        <%--<span class="caret"></span>--%>
+                                        </a>
+                                        <ul class="dropdown-menu">
+                                            <li>
+                                                <a href="RequestStationary.aspx">Create Requisition</a>
+                                            </li>
+                                            <li>
+                                                <a href="ViewRequisition.aspx">View Requisition</a>
+                                            </li>
+                                            <li>
+                                                <a href="MyTask.aspx">My Task</a>
+                                            </li>
+                                            <li>
+                                                <a href="ReturnableItemsInfo.aspx">Returnable Items</a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                     <li class="dropdown user user-menu">
+                                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                                            <img src="Images/user.jpg" alt="User Image" style="float: left; width: 25px; height: 25px; border-radius: 50%; margin-right: 1px; margin-top: -2px;">
+                                            <%=  (Session["UserInfo"] as StationaryApp.UserInfo).DISPLAYNAME  %>
+                                        </a>
+                                        <ul class="dropdown-menu">
+                                            <li class="user-header text-center">
+                                                <img src="Images/user.jpg" class="img-circle" alt="User Image" height="128">
+                                                <p style="color: #fff">
+                                                    <%=  (Session["UserInfo"] as StationaryApp.UserInfo).DISPLAYNAME  %>
+                                                </p>
+                                            </li>
+                                            <!-- Menu Footer-->
+                                            <li class="user-footer">
+                                                <div class="text-center">
+                                                    <a href="login.aspx" class="btn btn-default btn-flat">Sign out</a>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                           </div>
+                          
+                        </div>
+                       
+                    </div>
+                    
+                        
+                </div>
+            
+              </div>
+        </nav>
+
+        <div class="container body-content" style="padding-top: 100px;">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+            <hr />
+            <footer>
+                <div class="row">
+                    <div class="col-md-12 text-right">
+                        <h6>&copy; <%: DateTime.Now.Year %> - STATIONERY REQUISITION MANAGEMENT</h6>
+                    </div>
+                </div>
+            </footer>
+        </div>
+        <script src="Scripts/toastr.js"></script>
+    </form>
+</body>
+</html>
+<script type="text/javascript">
+    $(".UserMenu").click(function () {
+        if ($(".UserMenu span").hasClass("glyphicon-align-justify")) {
+            $(".UserMenu span").removeClass("glyphicon-align-justify").addClass("glyphicon-remove");
+        } else {
+            $(".UserMenu span").removeClass("glyphicon-remove").addClass("glyphicon-align-justify");
+        }
+    });
+</script>
